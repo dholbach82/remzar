@@ -476,15 +476,15 @@
     </div>
 
     <div class="card">
-      <h3>Core Protocol Facts</h3>
+      <h3>Core Protocol Facts (v2.0.0)</h3>
       <ul class="fact-list">
         <li><strong>Mainnet Start Date:</strong> 2026-06-26</li>
         <li><strong>Max Block Size:</strong> 2 MiB</li>
-        <li><strong>Block Interval:</strong> 30 seconds</li>
-        <li><strong>Transactions Per Second:</strong> 250</li>
-        <li><strong>Max Transactions Per Block:</strong> 7,500</li>
-        <li><strong>Signature Model:</strong> one ML-DSA-65 block-batch signature</li>
-        <li><strong>Key Encapsulation Model:</strong> one ML-KEM-768 qr session key</li>
+        <li><strong>Target Block Interval:</strong> 20 seconds</li>
+        <li><strong>Signed Payment Capacity:</strong> up to 370 per slot (18.50 payments/s at target cadence)</li>
+        <li><strong>Max Entries Per Block:</strong> 7,500</li>
+        <li><strong>Signature Model:</strong> ML-DSA-65 sender authorization and producer batch signatures</li>
+        <li><strong>Key Encapsulation Model:</strong> ML-KEM-768 peer key exchange</li>
       </ul>
     </div>
   </div>
@@ -525,9 +525,8 @@
       <div class="number">3</div>
       <h3>Verify and Audit</h3>
       <p>
-        Blocks are committed through Merkle roots and attested at the block
-        level. Operators can inspect chain data and export structured audit
-        artifacts without relying entirely on third-party explorers.
+        Producers attest to batches of transactions. Operators can inspect
+        chain data and export structured audit records from their own nodes.
       </p>
     </article>
   </div>
@@ -536,12 +535,10 @@
 <!-- SECURITY -->
 <section class="home-section">
   <div class="section-heading center">
-    <h2>Post-quantum-oriented security without per-transaction signature overhead.</h2>
+    <h2>How Remzar signs payments and batches</h2>
     <p>
-      Remzar commits transaction batches through Merkle roots and signs the
-      block-level commitment once with ML-DSA-65. This keeps post-quantum
-      signature verification bounded at the block level instead of requiring
-      a post-quantum signature verification for every transaction in a block.
+      Each sender signs the payment with ML-DSA-65. The producer validates
+      sender authorizations and signs commitments to the ordered batch.
     </p>
   </div>
 
@@ -558,8 +555,8 @@
     <article class="card">
       <h3>Merkle Batch Commitments</h3>
       <p>
-        Transactions are hashed into transaction IDs, committed into a Merkle
-        root, and validated against bounded block and transaction limits.
+        The block header records a 64-byte digest of the ordered batch.
+        Producer signatures use Merkle roots derived from serialized entries.
       </p>
     </article>
 
@@ -583,8 +580,8 @@
         <li><strong>Native Asset:</strong> REMZAR / ZAR</li>
         <li><strong>Maximum Supply:</strong> 200,000,000 ZAR</li>
         <li><strong>Reward Step Interval:</strong> 500,000 blocks</li>
-        <li><strong>Reward timeframe:</strong> 2200 C.E.</li>
-        <li><strong>Initial Reward:</strong> 20 ZAR per block</li>
+        <li><strong>Last Scheduled Reward:</strong> block 157,000,049</li>
+        <li><strong>Initial Reward:</strong> 50 ZAR per block</li>
         <li><strong>Stable Reward:</strong> 1 ZAR per block</li>
       </ul>
     </div>
@@ -598,9 +595,9 @@
         until the 200 million ZAR maximum supply is reached.
       </p>
       <p>
-        The reward ladder steps down through fixed 500,000-block eras and
-        then stabilizes at 1 ZAR per block until the maximum supply is
-        exhausted by the year 2200 C.E.
+        Genesis pays zero. The scheduled reward starts at 50 ZAR and falls to
+        25, 10, 5, and 1 at successive 500,000-block boundaries. It continues
+        at 1 ZAR through block 157,000,049.
       </p>
     </div>
   </div>
