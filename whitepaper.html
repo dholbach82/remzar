@@ -445,16 +445,13 @@
       deterministic validator-participation model built around explicit
       registry membership, validator warmup, quarantine, heartbeat renewal,
       lease expiry, dead-peer eviction, deterministic leader selection, and
-      failover rounds inside 30-second block slots.
+      failover rounds inside 20-second block slots.
     </p>
 
     <p>
-      Block batches are committed through Merkle roots and attested with one
-      ML-DSA-65 post-quantum signature per block. This keeps signature
-      verification bounded at the block level instead of turning
-      post-quantum verification into a per-transaction bottleneck. The native
-      asset, REMZAR, has a 200 million ZAR maximum supply and is issued
-      through validator block rewards only.
+      Each payment carries its sender’s ML-DSA-65 signature. The producer
+      validates transfers and signs batch commitments. REMZAR has a maximum
+      supply of 200 million ZAR, issued through validator block rewards.
     </p>
   </div>
 </section>
@@ -491,26 +488,28 @@
     <article class="card">
       <h3>Post-Quantum Cryptography</h3>
       <p>
-        ML-DSA-65 block attestation, ML-KEM-768 roadmap support,
-        Merkle-root batch commitments, BLAKE3-style hashing, and encrypted
-        local wallet storage.
+        ML-DSA-65 sender and producer signatures, ML-KEM-768 peer key
+        exchange, Merkle commitments, BLAKE3 hashing, and encrypted local
+        wallet storage.
       </p>
     </article>
 
     <article class="card">
       <h3>Block Model</h3>
       <p>
-        30-second block slots, 2-second proposer pacing, bounded failover
-        windows, 2 MiB maximum block size, and 7500 transactions per block.
+        Each 20-second slot allows two nine-second proposal rounds and two
+        seconds for gossip. Blocks have a 2 MiB combined block-and-batch
+        limit and a 7,500-entry count limit. The builder can select 370
+        signed payments per slot (18.50 payments/s at target cadence).
       </p>
     </article>
 
     <article class="card">
       <h3>Economics</h3>
       <p>
-        200 million ZAR capped supply, reward-only issuance, rewardless
-        genesis block, no protocol-level premine, and deterministic reward
-        ladder.
+        Genesis pays zero. Rewards start at 50 ZAR and step down to 25, 10,
+        5, and 1 at successive 500,000-block boundaries. Issuance ends after
+        height 157,000,049, with a 200 million ZAR supply cap.
       </p>
     </article>
 
@@ -548,7 +547,7 @@
     <li><strong>10.</strong> Storage, Logs, and Audit Exports</li>
     <li><strong>11.</strong> Economics and Tokenomics</li>
     <li><strong>12.</strong> Genesis and Initial Distribution</li>
-    <li><strong>13.</strong> Performance and Benchmarks</li>
+    <li><strong>13.</strong> Performance and Benchmarks — 6,017.13 tx/s in the local release assembly test, including root signing and verification. Sustained on-chain payment TPS remains unmeasured in that run.</li>
     <li><strong>14.</strong> Security Considerations</li>
     <li><strong>15.</strong> Roadmap</li>
     <li><strong>16.</strong> Conclusion</li>
@@ -595,7 +594,7 @@
       </p>
 
       <p>
-        Protocol Version: <strong>1.0.0</strong><br />
+        Software Version: <strong>2.0.0</strong><br />
         Mainnet Start Date: <strong>2026-06-26</strong><br />
         Website: <strong>www.remzar.com</strong>
       </p>
