@@ -410,8 +410,8 @@
 
   <div class="facts">
     <div class="fact">
-      <span>Protocol Version</span>
-      <strong>1.0.0</strong>
+      <span>Software Version</span>
+      <strong>2.0.0</strong>
     </div>
 
     <div class="fact">
@@ -436,16 +436,16 @@
 
     <div class="fact">
       <span>Reward reduction sequence</span>
-      <strong>20 → stabilization → 1</strong>
+      <strong>50 → 25 → 10 → 5 → 1 ZAR</strong>
     </div>
 
     <div class="fact">
-      <span>Max Transactions</span>
-      <strong>7,500 = 250 tps</strong>
+      <span>Block Capacity</span>
+      <strong>7,500 entries max; up to 370 signed payments per slot</strong>
     </div>
 
     <div class="fact">
-      <span>Halving Interval</span>
+      <span>Reward Step Interval</span>
       <strong>500,000</strong>
     </div>
   </div>
@@ -478,7 +478,8 @@
       <p>
         Remzar does not use an electricity-driven mining race. Its short
         local pacing puzzle acts as proposer rate control, while the outer
-        chain cadence remains organized around 30-second slots.
+        chain targets 20-second slots with two nine-second proposal rounds
+        and a two-second gossip window.
       </p>
     </article>
   </div>
@@ -495,28 +496,27 @@
   <h2>Post-Quantum-Oriented Security</h2>
 
   <p>
-    Remzar’s cryptographic design centers block attestation around ML-DSA-65,
-    a post-quantum digital signature scheme. Instead of requiring one
-    post-quantum verification for every transaction in a block, Remzar commits
-    transaction batches through Merkle roots and signs the block-level
-    commitment once.
+    Remzar uses ML-DSA-65 for sender authorization and producer attestation.
+    Each sender authorizes a specific payment. The producer signs commitments
+    to the batch.
   </p>
 
   <div class="grid">
     <article class="card">
       <h3>ML-DSA-65 Block Attestation</h3>
       <p>
-        Each block batch is authenticated with one post-quantum signature at
-        the block level, keeping signature verification bounded as block
-        transaction counts grow.
+        The producer checks each transfer’s sender signature during batch
+        construction. Batch signatures attest to the producer’s chosen
+        entries.
       </p>
     </article>
 
     <article class="card">
       <h3>Merkle Batch Commitments</h3>
       <p>
-        Transactions are hashed into transaction IDs, committed into a Merkle
-        root, and verified through deterministic inclusion proofs when needed.
+        The header commits to the ordered batch with a 64-byte digest. A
+        Merkle inclusion proof can be checked against the specific tree root
+        used for the producer signature.
       </p>
     </article>
 
@@ -610,9 +610,9 @@
   </div>
 
   <p class="note">
-    The reward ladder begins at 20 ZAR per block, steps down through fixed
-    500,000-block eras, and then stabilizes at 1 ZAR per block until the
-    supply cap is reached by the year 2200 C.E.
+    Genesis pays zero. At successive 500,000-block boundaries, the reward
+    falls from 50 to 25, 10, 5, and 1 ZAR. The final scheduled reward is 1
+    ZAR at height 157,000,049.
   </p>
 </section>
 
@@ -710,11 +710,11 @@
 
   <ul class="feature-list">
     <li><strong>Block size bound:</strong> 2 MiB maximum block size.</li>
-    <li><strong>Transaction bound:</strong> 7500 transactions per block.</li>
+    <li><strong>Transaction bound:</strong> 7,500 entries per block, including system transactions.</li>
     <li><strong>Buffer bound:</strong> 2 MiB disk-backed transaction buffer.</li>
-    <li><strong>Timing bound:</strong> 30-second slots with deterministic windows.</li>
-    <li><strong>Cryptographic bound:</strong> one ML-KEM-768 key encapsulation per block key commitment.</li>
-    <li><strong>Cryptographic bound:</strong> one ML-DSA-65 block-batch signature per block commitment.</li>
+    <li><strong>Timing bound:</strong> 20-second target slots; up to 18.50 signed payments/s at that cadence.</li>
+    <li><strong>Peer key exchange:</strong> ML-KEM-768 establishes session key material.</li>
+    <li><strong>Transfer authorization:</strong> each payment carries the sender’s ML-DSA-65 public key and signature.</li>
   </ul>
 </section>
 
